@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #fffbf7;
+    color: #1e1b3a;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-hand {
+    font-family: var(--font-hand);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer utilities {
+  .bg-creative-universe {
+    background-color: #fffaf5;
+    background-image:
+      radial-gradient(circle at 8% 12%, rgba(255, 138, 128, 0.22) 0%, transparent 42%),
+      radial-gradient(circle at 92% 10%, rgba(192, 132, 252, 0.22) 0%, transparent 40%),
+      radial-gradient(circle at 76% 52%, rgba(110, 231, 183, 0.18) 0%, transparent 44%),
+      radial-gradient(circle at 18% 82%, rgba(253, 224, 71, 0.2) 0%, transparent 44%),
+      radial-gradient(circle at 88% 88%, rgba(244, 114, 182, 0.18) 0%, transparent 42%);
+    background-attachment: fixed;
+  }
+
+  .bg-notebook-dots {
+    background-image: radial-gradient(rgba(124, 58, 237, 0.13) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .bg-notebook-lines {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      rgba(167, 139, 250, 0.18) 31px,
+      rgba(167, 139, 250, 0.18) 32px
+    );
+  }
+
+  .surface-notebook {
+    background-color: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid rgba(196, 181, 253, 0.55);
+    box-shadow:
+      0 2px 6px rgba(30, 27, 75, 0.04),
+      0 14px 34px -14px rgba(124, 58, 237, 0.16);
+    backdrop-filter: blur(10px);
+  }
+
+  .surface-organic {
+    border-radius: 28px 14px 28px 18px;
+  }
+
+  .surface-organic-alt {
+    border-radius: 16px 28px 16px 28px;
+  }
+
+  .surface-card-hover {
+    transition:
+      transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 200ms ease;
+  }
+
+  .surface-card-hover:hover {
+    transform: translateY(-3px);
+    border-color: rgba(139, 92, 246, 0.7);
+    box-shadow:
+      0 8px 16px rgba(30, 27, 75, 0.05),
+      0 20px 38px -12px rgba(236, 72, 153, 0.18);
+  }
+
+  /* Ticket-style notched divider edges */
+  .ticket-card {
+    position: relative;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(254, 243, 255, 0.94));
+    border: 1.5px dashed rgba(167, 139, 250, 0.65);
+    box-shadow: 0 14px 32px -14px rgba(124, 58, 237, 0.2);
+  }
+
+  .btn-creative {
+    background: linear-gradient(135deg, #f97316 0%, #ec4899 48%, #7c3aed 100%);
+    background-size: 140% 140%;
+    color: #ffffff;
+    box-shadow: 0 8px 20px -6px rgba(236, 72, 153, 0.5);
+    transition:
+      transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-position 260ms ease,
+      filter 160ms ease;
+  }
+
+  .btn-creative:hover:not(:disabled) {
+    background-position: 100% 50%;
+    filter: brightness(1.04);
+    transform: translateY(-1.5px);
+    box-shadow: 0 12px 26px -6px rgba(124, 58, 237, 0.55);
+  }
+
+  .btn-creative:active:not(:disabled) {
+    transform: translateY(0px) scale(0.98);
+  }
+
+  .btn-pastel {
+    background-color: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid rgba(196, 181, 253, 0.75);
+    color: #2e1065;
+    box-shadow: 0 2px 6px rgba(124, 58, 237, 0.06);
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn-pastel:hover:not(:disabled) {
+    background-color: #faf5ff;
+    border-color: #a78bfa;
+    transform: translateY(-1px);
+  }
+
+  .btn-pastel:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  .animate-orb-slow {
+    animation: orbDrift 18s ease-in-out infinite alternate;
+  }
+
+  .animate-orb-slower {
+    animation: orbDriftReverse 24s ease-in-out infinite alternate;
+  }
+
+  .animate-float-gentle {
+    animation: floatGentle 6s ease-in-out infinite;
+  }
+
+  .animate-twinkle {
+    animation: twinkleSoft 4.2s ease-in-out infinite;
+  }
+
+  .animate-fade-up {
+    animation: fadeUpEnter 150ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes orbDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -18px, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-18px, 22px, 0) scale(0.97);
+  }
+}
+
+@keyframes orbDriftReverse {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, 20px, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(20px, -22px, 0) scale(0.96);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes twinkleSoft {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes fadeUpEnter {
+  from {
+    opacity: 0.94;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Smart Quiz Generator",
+  "description": "Turn Your Notes Into Knowledge. Learn Through Play. AI-powered educational quiz generator and interactive Quiz Arena built with Gemini, Express, React, and MongoDB.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
